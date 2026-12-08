@@ -232,6 +232,16 @@ td .sub{display:block;color:var(--muted);font-size:.8rem}
     <p class="muted">Use a shareable YouTube video link without extra tracking parameters.</p>
     <button type="submit" id="apollo-save" class="btn">Save Apollo settings</button>
   </form>
+  <div class="dash-head"><div><h3>Spanish mantel QR</h3><p class="muted">This QR is separate from the English sign QR.</p></div><button type="button" class="btn ghost" id="apollo-es-reload">Reload Spanish settings</button></div>
+  <p><a href="https://callharbison.com/go/apollo-es" target="_blank" rel="noopener noreferrer">Open the permanent Spanish QR link</a></p>
+  <p id="apollo-es-status" role="status" aria-live="polite"></p>
+  <form id="apollo-es-form" class="card" hidden>
+    <p id="apollo-es-current"></p>
+    <label for="apollo-es-destination">Spanish QR destination</label><br>
+    <input id="apollo-es-destination" type="url" maxlength="2048" autocomplete="off" style="width:100%" placeholder="https://…">
+    <p class="muted">Use an approved HTTPS address or an exact YouTube video link. Clear the field to restore the original Spanish video.</p>
+    <button type="submit" id="apollo-es-save" class="btn">Save Spanish QR destination</button>
+  </form>
 </section>
 <section id="operations" role="tabpanel" aria-labelledby="tab-operations" hidden>
  <div class="dash-head"><div><h2>Seller operations</h2><p class="muted">Jay and Billy handle intake and follow-up. Nathanael handles licensed property and transaction discussions.</p></div><button class="btn ghost" id="ops-refresh">Refresh</button></div>
@@ -569,6 +579,7 @@ td .sub{display:block;color:var(--muted);font-size:.8rem}
 <script src="/command-recovery.js" defer></script>
 <script src="/hq/operations.js" defer></script>
 <script src="/hq/apollo.js" defer></script>
+<script src="/hq/apollo-es.js" defer></script>
 <script src="/hq/analytics.js" defer></script>
 </body>
 </html>

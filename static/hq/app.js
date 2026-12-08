@@ -86,6 +86,7 @@ function syncUrl({ tab, leadId, replace = false } = {}) {
 // ---------- auth ----------
 function showLogin(msg = '') {
   window.clearApolloSettings?.();
+  window.clearSpanishApolloSettings?.();
   $('#app').hidden = true;
   $('#login').hidden = false;
   $('#login-err').textContent = msg;
@@ -136,7 +137,10 @@ function openTab(name, navigate = true) {
   document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
   $('#operations').hidden = name !== 'operations';
   $('#apollo').hidden = name !== 'apollo';
-  if (name === 'apollo') window.loadApolloSettings?.();
+  if (name === 'apollo') {
+    window.loadApolloSettings?.();
+    window.loadSpanishApolloSettings?.();
+  }
   if (name === 'operations') window.loadSellerOperations?.();
   $('#dash').hidden = name !== 'dash';
   $('#leads').hidden = name !== 'leads';

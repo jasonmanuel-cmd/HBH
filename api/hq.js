@@ -1,6 +1,7 @@
 import { analyticsSql, readAnalytics } from '../lib/analytics-store.js';
 import { COMMAND_PHASE } from '../lib/command-phase.js';
 import { apolloHq } from '../lib/apollo.js';
+import { spanishApolloHq } from '../lib/apollo-es.js';
 import { useNeon } from '../lib/neon.js';
 import { sellerOperations } from '../lib/seller-operations-api.js';
 // HQ panel API: POST/GET/PATCH/DELETE /api/hq?action=...
@@ -328,7 +329,7 @@ export function computeStats(leads, now = Date.now()) {
 }
 
 // ---------- handler ----------
-export default async function handler(req, res, env = process.env, phase = COMMAND_PHASE, apolloStoreOverride) {
+export default async function handler(req, res, env = process.env, phase = COMMAND_PHASE, apolloStoreOverride, spanishStoreOverride) {
   useNeon(env);
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -366,6 +367,7 @@ export default async function handler(req, res, env = process.env, phase = COMMA
   if (req.method !== 'GET' && req.headers?.['x-hq'] !== '1') return res.status(403).json({ ok: false, error: 'Forbidden' });
 
   if (action === 'apollo') return apolloHq({ req, res, body, env, session, store: apolloStoreOverride });
+  if (action === 'apollo-es') return spanishApolloHq({ req, res, body, env, session, store: spanishStoreOverride });
 
   try {
     if (await sellerOperations({ action, req, res, body, session, env, sb, phase })) return;

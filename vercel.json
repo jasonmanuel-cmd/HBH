@@ -10,6 +10,7 @@
   "functions": { "api/apollo.js": { "includeFiles": "content/apollo.html" } },
   "rewrites": [
     { "source": "/go/apollo", "destination": "/api/apollo" },
+    { "source": "/go/apollo-es", "destination": "/api/apollo-es" },
     {
       "source": "/csp-report",
       "destination": "/api/track?csp=1"
