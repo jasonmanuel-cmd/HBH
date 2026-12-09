@@ -219,28 +219,39 @@ td .sub{display:block;color:var(--muted);font-size:.8rem}
 
   <main>
 <section id="apollo" role="tabpanel" aria-labelledby="tab-apollo" hidden>
-  <div class="dash-head"><div><h2>Apollo QR</h2><p class="muted">The printed QR stays the same when you update Apollo.</p></div><button type="button" class="btn ghost" id="apollo-reload">Reload settings</button></div>
-  <p><a href="https://callharbison.com/go/apollo" target="_blank" rel="noopener noreferrer">Open the permanent QR link</a></p>
+  <div class="dash-head"><div><h2>Apollo QR</h2><p class="muted">Each QR has its own destination. Saving a destination does not change its printed code.</p></div><button type="button" class="btn ghost" id="apollo-reload">Reload settings</button></div>
+  <h3>QR1 · Original YouTube sign</h3>
+  <p><a href="https://callharbison.com/go/apollo" target="_blank" rel="noopener noreferrer">Open QR1’s permanent link</a></p>
   <p id="apollo-status" role="status" aria-live="polite"></p>
   <form id="apollo-form" class="card" hidden>
     <p id="apollo-current"></p>
-    <label for="apollo-destination">QR destination (optional)</label><br>
+    <label for="apollo-destination">QR1 destination (optional)</label><br>
     <input id="apollo-destination" type="url" maxlength="2048" autocomplete="off" style="width:100%" placeholder="https://…">
     <p class="muted">Use an approved public address or an exact YouTube video link. Leave blank to show the Apollo page.</p>
     <label for="apollo-video">Walkthrough on the Apollo page (optional)</label><br>
     <input id="apollo-video" type="url" maxlength="2048" autocomplete="off" style="width:100%" placeholder="https://www.youtube.com/watch?v=…">
     <p class="muted">Use a shareable YouTube video link without extra tracking parameters.</p>
-    <button type="submit" id="apollo-save" class="btn">Save Apollo settings</button>
+    <button type="submit" id="apollo-save" class="btn">Save QR1 settings</button>
   </form>
-  <div class="dash-head"><div><h3>Spanish mantel QR</h3><p class="muted">This QR is separate from the English sign QR.</p></div><button type="button" class="btn ghost" id="apollo-es-reload">Reload Spanish settings</button></div>
-  <p><a href="https://callharbison.com/go/apollo-es" target="_blank" rel="noopener noreferrer">Open the permanent Spanish QR link</a></p>
+  <div class="dash-head"><div><h3>QR2 · Reusable QR</h3><p class="muted">Start with the Call Harbison homepage, then change this destination whenever needed.</p></div><button type="button" class="btn ghost" id="qr2-reload">Reload QR2 settings</button></div>
+  <p><a href="https://callharbison.com/go/qr2" target="_blank" rel="noopener noreferrer">Open the permanent QR2 link</a> · <a href="/hq/qr2.png" download="Call-Harbison-QR2.png">Download QR2 PNG</a></p>
+  <p id="qr2-status" role="status" aria-live="polite"></p>
+  <form id="qr2-form" class="card" hidden>
+    <p id="qr2-current"></p>
+    <label for="qr2-destination">QR2 destination</label><br>
+    <input id="qr2-destination" type="url" maxlength="2048" autocomplete="off" style="width:100%" placeholder="https://…">
+    <p class="muted">Use a public Call Harbison page, an exact YouTube video, or an approved external link. Clear the field to restore the homepage.</p>
+    <button type="submit" id="qr2-save" class="btn">Save QR2 destination</button>
+  </form>
+  <div class="dash-head"><div><h3>QRS · Spanish mantel QR</h3><p class="muted">This QR is separate from the English sign QR.</p></div><button type="button" class="btn ghost" id="apollo-es-reload">Reload Spanish settings</button></div>
+  <p><a href="https://callharbison.com/go/apollo-es" target="_blank" rel="noopener noreferrer">Open QRS’s permanent link</a></p>
   <p id="apollo-es-status" role="status" aria-live="polite"></p>
   <form id="apollo-es-form" class="card" hidden>
     <p id="apollo-es-current"></p>
-    <label for="apollo-es-destination">Spanish QR destination</label><br>
+    <label for="apollo-es-destination">QRS destination</label><br>
     <input id="apollo-es-destination" type="url" maxlength="2048" autocomplete="off" style="width:100%" placeholder="https://…">
     <p class="muted">Use an approved HTTPS address or an exact YouTube video link. Clear the field to restore the original Spanish video.</p>
-    <button type="submit" id="apollo-es-save" class="btn">Save Spanish QR destination</button>
+    <button type="submit" id="apollo-es-save" class="btn">Save QRS destination</button>
   </form>
 </section>
 <section id="operations" role="tabpanel" aria-labelledby="tab-operations" hidden>
@@ -580,6 +591,7 @@ td .sub{display:block;color:var(--muted);font-size:.8rem}
 <script src="/hq/operations.js" defer></script>
 <script src="/hq/apollo.js" defer></script>
 <script src="/hq/apollo-es.js" defer></script>
+<script src="/hq/qr2.js" defer></script>
 <script src="/hq/analytics.js" defer></script>
 </body>
 </html>

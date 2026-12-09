@@ -87,6 +87,7 @@ function syncUrl({ tab, leadId, replace = false } = {}) {
 function showLogin(msg = '') {
   window.clearApolloSettings?.();
   window.clearSpanishApolloSettings?.();
+  window.clearQr2Settings?.();
   $('#app').hidden = true;
   $('#login').hidden = false;
   $('#login-err').textContent = msg;
@@ -139,6 +140,7 @@ function openTab(name, navigate = true) {
   $('#apollo').hidden = name !== 'apollo';
   if (name === 'apollo') {
     window.loadApolloSettings?.();
+    window.loadQr2Settings?.();
     window.loadSpanishApolloSettings?.();
   }
   if (name === 'operations') window.loadSellerOperations?.();
